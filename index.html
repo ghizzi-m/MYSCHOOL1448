@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>شاشة المدرسة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--main:#0f4c45;--gold:#d6ac3a;--bg:#f3f5ef;--ink:#14302c;--news:1;--wis:1;--name:1}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif}
+#app{height:100%;display:grid;grid-template-rows:17vh 15vh 1fr 8vh;gap:1.4vh}
+header{background:var(--main);color:#fff;display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;padding:1vh 2vw;border-bottom:.7vh solid var(--gold)}
+#brand{display:flex;flex-direction:column;align-items:center;justify-self:start;text-align:center;font-size:2vh}
+#logo{height:8vh;max-width:18vw;display:none;background:#fff;border-radius:1vh;padding:.4vh}
+h1{text-align:center;font-size:4.2vh}
+#clock{justify-self:end;text-align:center;font-size:2.2vh}#time{font-size:6vh;font-weight:900}
+#wisdom{margin:0 2vw;background:#fff;border:.3vh solid var(--gold);border-radius:2vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 2vw;overflow:hidden}
+#wisdom b{color:var(--gold);font-size:2.2vh}#wtext{font-family:Amiri,serif;font-size:calc(5vh*var(--wis));line-height:1.6}
+main{display:grid;grid-template-columns:1.6fr 1fr;gap:2vw;padding:0 2vw;min-height:0}
+#video,#stage{border-radius:2vh;overflow:hidden;min-height:0;position:relative}
+#video{background:#000;color:#fff;display:grid;place-items:center;text-align:center;font-size:2.6vh}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#stage{background:var(--main);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2vh 1vw;gap:1.2vh}
+#stage.win{box-shadow:inset 0 0 0 1vh var(--gold)}
+#photo{flex:1;min-height:0;width:100%;object-fit:contain;display:none}
+#sname{font-size:calc(5vh*var(--name));font-weight:900;color:var(--gold)}
+#smsg{font-size:calc(2.8vh*var(--name))}
+#ticker{background:var(--main);color:#fff;display:flex;overflow:hidden;align-items:center}
+#tl{background:var(--gold);color:var(--ink);font-weight:900;font-size:3vh;height:100%;display:flex;align-items:center;padding:0 1.5vw;z-index:1}
+#track{flex:1;overflow:hidden;direction:ltr;height:100%;display:flex;align-items:center}
+#run{white-space:nowrap;direction:rtl;font-size:calc(3.6vh*var(--news));width:max-content;flex:none}
+#gear{position:fixed;top:1vh;left:50%;opacity:.25;font-size:2.4vh;background:none;border:0;color:#fff;cursor:pointer}
+#start{position:fixed;bottom:10vh;left:2vw;z-index:2}
+button{font:inherit;padding:8px 18px;border-radius:8px;border:0;background:var(--gold);color:#14302c;font-weight:700;cursor:pointer}
+dialog{width:min(760px,95vw);max-height:92vh;border:0;border-radius:14px;padding:20px;direction:rtl;overflow:auto}
+fieldset{border:1px solid #ccd;border-radius:10px;padding:10px;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+legend{font-weight:900}label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.wide{grid-column:1/-1}input,textarea{font:inherit;padding:6px;width:100%}textarea{min-height:90px}
+input[type=checkbox]{width:auto;align-self:start}
+.st{display:grid;grid-template-columns:50px 1fr 2fr auto;gap:6px;align-items:center}.st img{width:50px;height:50px;object-fit:cover;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div id="brand"><img id="logo" alt="شعار الوزارة"><div id="ministry"></div><div id="edu"></div><div id="school"></div></div>
+ <h1 id="slogan"></h1>
+ <div id="clock"><div id="time"></div><div id="day"></div><div id="hijri"></div></div>
+</header>
+<section id="wisdom"><b>حكمة اليوم</b><div id="wtext"></div></section>
+<main>
+ <div id="video"></div>
+ <div id="stage"><img id="photo" alt=""><div id="sname"></div><div id="smsg"></div></div>
+</main>
+<footer id="ticker"><div id="tl">أخبار المدرسة</div><div id="track"><div id="run"></div></div></footer>
+</div>
+<button id="gear" title="لوحة التحكم (مفتاح S)">⚙</button>
+<button id="start">▶ ابدأ العرض</button>
+<dialog id="panel">
+<h2>لوحة التحكم</h2>
+<div id="form"></div>
+<fieldset><legend>صور الطلاب</legend>
+<label class="wide">أضف صورًا (اسم الملف يصبح اسم الطالب)<input type="file" id="add" accept="image/*" multiple></label>
+<div id="list" class="wide"></div></fieldset>
+<fieldset><legend>الشعار والنسخ الاحتياطي</legend>
+<label>شعار وزارة التعليم<input type="file" id="logofile" accept="image/*"></label>
+<label>استعادة نسخة<input type="file" id="imp" accept=".json"></label>
+<button id="exp">حفظ نسخة احتياطية</button><button id="test">تجربة عرض الطلاب الآن</button></fieldset>
+<button id="save">حفظ وتطبيق</button> <button id="close">إغلاق</button>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+let S={ministry:'وزارة التعليم',edu:'إدارة تعليم الرياض',school:'مدرسة أولاد الابتدائية لتحفيظ القرآن الكريم بالزلفي',slogan:'بالقرآن نرتقي',
+news:'أهلًا بأبنائنا الطلاب، ونسأل الله لكم يومًا مباركًا\nحافظوا على وردكم اليومي من القرآن الكريم\nالنظافة من الإيمان، فلنحافظ على مدرستنا',
+wisdoms:'قال ﷺ: «خيركم من تعلم القرآن وعلمه»\nقال ﷺ: «من سلك طريقًا يلتمس فيه علمًا سهل الله له به طريقًا إلى الجنة»\nقال ﷺ: «الكلمة الطيبة صدقة»\nمن جدّ وجد، ومن زرع حصد\nالعلم في الصغر كالنقش على الحجر',
+messages:'واصل تقدمك وستصل إلى القمة\nكنت أراقب اجتهادك، ومتأكد أنك ستصل إلى القمة\nبارك الله فيك، نفخر بك\nأخلاقك الجميلة تسبق تفوقك\nثابر، فالقرآن يرفع صاحبه',
+channel:'',muted:true,times:'09:00-09:30',flip:0.5,count:10,hold:10,sound:true,volume:40,speed:100,fnews:1,fwis:1,fname:1,main:'#0f4c45',gold:'#d6ac3a',bg:'#f3f5ef',pin:'',logo:'',students:[]};
+const F=[['النصوص',[['ministry','الوزارة'],['edu','إدارة التعليم'],['school','اسم المدرسة'],['slogan','العنوان الأوسط'],['news','الأخبار (خبر في كل سطر)','area'],['wisdoms','الحِكم (تتغير يوميًا، واحدة في كل سطر)','area'],['messages','رسائل التحفيز','area']]],
+['الفيديو',[['channel','معرّف القناة (يبدأ بـ UC)'],['muted','تشغيل بدون صوت','checkbox']]],
+['وقت عرض الطلاب',[['times','الفترات مثل 09:00-09:30, 11:00-11:15'],['count','عدد الصور المتتابعة','number'],['flip','ثواني كل صورة','number'],['hold','ثواني الوقوف على الطالب','number'],['sound','صوت التتابع','checkbox'],['volume','مستوى الصوت','range']]],
+['المظهر',[['fnews','حجم خط الأخبار','number'],['fwis','حجم خط الحكمة','number'],['fname','حجم خط اسم الطالب','number'],['speed','سرعة الشريط','number'],['main','اللون الأساسي','color'],['gold','لون التمييز','color'],['bg','لون الخلفية','color'],['pin','رمز سري للوحة (اختياري)','password']]]];
+let db,anim,timer,run=0,turn=0,vkey,forced=false,ac;
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('school',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=no});
+async function load(){try{db=await idb();await new Promise(ok=>{const q=db.transaction('s').objectStore('s').get('s');q.onsuccess=()=>{Object.assign(S,q.result);ok()};q.onerror=ok})}catch(e){}}
+function store(){try{db.transaction('s','readwrite').objectStore('s').put(S,'s').onerror=()=>alert('تعذر الحفظ')}catch(e){alert('المتصفح لا يسمح بالحفظ، استخدم نسخة احتياطية')}}
+const lines=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
+
+function apply(){
+ for(const k of['ministry','edu','school','slogan'])$(k).textContent=S[k];
+ const r=document.documentElement.style;
+ r.setProperty('--main',S.main);r.setProperty('--gold',S.gold);r.setProperty('--bg',S.bg);
+ r.setProperty('--news',S.fnews);r.setProperty('--wis',S.fwis);r.setProperty('--name',S.fname);
+ $('logo').src=S.logo;$('logo').style.display=S.logo?'block':'none';
+ $('run').textContent=lines(S.news).join('   ◆   ');
+ if(anim)anim.cancel();
+ const w=$('run').offsetWidth,W=$('track').offsetWidth;
+ anim=$('run').animate([{transform:`translateX(${-w}px)`},{transform:`translateX(${W}px)`}],{duration:(w+W)/Math.max(20,S.speed)*1000,iterations:Infinity});
+ const key=S.channel.trim()+S.muted;
+ if(key!==vkey){vkey=key;const id=S.channel.trim();$('video').textContent='';
+  if(/^UC[\w-]{22}$/.test(id)){const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
+   f.src=`https://www.youtube.com/embed/videoseries?list=UU${id.slice(2)}&autoplay=1&loop=1&mute=${S.muted?1:0}`;$('video').append(f)}
+  else $('video').textContent='أضف معرّف قناة يوتيوب من لوحة التحكم'}
+ daily();stopShow();
+}
+function daily(){const d=new Date(),n=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5),w=lines(S.wisdoms);$('wtext').textContent=w.length?w[n%w.length]:''}
+
+function beep(freq,len,delay=0){if(!S.sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.frequency.value=freq;g.gain.setValueAtTime(S.volume/200+.0001,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
+function idle(t){$('photo').style.display='none';$('stage').classList.remove('win');$('sname').textContent='نجوم مدرستنا';$('smsg').textContent=t}
+function stopShow(){clearTimeout(timer);run=0;forced=false;idle('ترقبوا عرض الطلاب في وقت الاستراحة')}
+function show(src){$('photo').src=src;$('photo').style.display='block'}
+function cycle(){
+ const a=S.students;if(!a.length){run=0;return idle('أضف صور الطلاب من لوحة التحكم')}
+ let i=0;$('stage').classList.remove('win');
+ const step=()=>{
+  if(i++<S.count){show(a[Math.floor(Math.random()*a.length)].img);$('sname').textContent='';$('smsg').textContent='من نجم هذه اللحظة؟';beep(500+i*30,.12);timer=setTimeout(step,Math.max(.15,S.flip)*1000)}
+  else{const s=a[turn%a.length],m=lines(S.messages);show(s.img);$('sname').textContent=s.name;$('smsg').textContent=s.msg||m[turn%(m.length||1)]||'';turn++;$('stage').classList.add('win');
+   [523,659,784,1047].forEach((f,k)=>beep(f,.5,k*.15));
+   timer=setTimeout(()=>{if(forced){stopShow()}else cycle()},Math.max(3,S.hold)*1000)}
+ };step();
+}
+function inTime(){const d=new Date(),n=d.getHours()*60+d.getMinutes(),m=t=>{const[h,x]=t.split(':');return +h*60+ +x};
+ return S.times.split(/[,،]/).some(p=>{const[a,b]=p.trim().split('-');return b&&n>=m(a)&&n<m(b)})}
+let lastDay;
+function tick(){const d=new Date();
+ $('time').textContent=d.toLocaleTimeString('ar-SA-u-nu-latn',{hour:'2-digit',minute:'2-digit'});
+ $('day').textContent=d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+ $('hijri').textContent=d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+ if(lastDay!==d.getDate()){lastDay=d.getDate();daily()}
+ if(forced)return;
+ if(inTime()){if(!run){run=1;cycle()}}else if(run)stopShow();
+}
+
+function el(tag,props){return Object.assign(document.createElement(tag),props)}
+function students(){$('list').textContent='';S.students.forEach((s,i)=>{const row=el('div',{className:'st'}),n=el('input',{value:s.name,placeholder:'الاسم'}),m=el('input',{value:s.msg||'',placeholder:'رسالة خاصة (اختياري)'}),x=el('button',{textContent:'حذف'});
+ n.oninput=()=>s.name=n.value;m.oninput=()=>s.msg=m.value;x.onclick=()=>{S.students.splice(i,1);students();store()};
+ row.append(el('img',{src:s.img}),n,m,x);$('list').append(row)})}
+function openPanel(){
+ if($('panel').open)return;
+ if(S.pin&&prompt('الرمز السري')!==S.pin)return;
+ $('form').textContent='';
+ for(const[title,fields]of F){const fs=el('fieldset');fs.append(el('legend',{textContent:title}));
+  for(const[k,text,type='text']of fields){const l=el('label',{textContent:text,className:type==='area'?'wide':''}),i=el(type==='area'?'textarea':'input',{id:'f_'+k});
+   if(type!=='area')i.type=type;if(type==='number')i.step='0.1';
+   if(type==='checkbox')i.checked=S[k];else i.value=S[k];l.append(i);fs.append(l)}
+  $('form').append(fs)}
+ students();$('panel').showModal();
+}
+function save(){for(const[,fields]of F)for(const[k,,type]of fields){const i=$('f_'+k);S[k]=type==='checkbox'?i.checked:['number','range'].includes(type)?(+i.value>0?+i.value:S[k]):i.value}store();apply()}
+function shrink(file,max,type){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=el('canvas',{width:im.width*k,height:im.height*k});c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL(type,.82))};im.onerror=no;im.src=URL.createObjectURL(file)})}
+$('add').onchange=async e=>{for(const f of e.target.files){try{S.students.push({name:f.name.replace(/\.[^.]+$/,''),img:await shrink(f,900,'image/jpeg')})}catch(x){alert('صيغة غير مدعومة: '+f.name)}}e.target.value='';students();store()};
+$('logofile').onchange=async e=>{if(e.target.files[0]){S.logo=await shrink(e.target.files[0],400,'image/png');store();apply()}};
+$('exp').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S)])),download:'school-backup.json'});a.click()};
+$('imp').onchange=async e=>{try{Object.assign(S,JSON.parse(await e.target.files[0].text()));store();apply();$('panel').close()}catch(x){alert('ملف غير صالح')}};
+function audio(){ac=ac||new AudioContext();ac.resume()}
+$('test').onclick=()=>{save();audio();$('panel').close();forced=true;run=1;cycle()};
+$('save').onclick=()=>{save();$('panel').close()};
+$('close').onclick=()=>{$('panel').close();store()};
+$('gear').onclick=openPanel;
+addEventListener('keydown',e=>{if(!$('panel').open&&e.code==='KeyS'){e.preventDefault();openPanel()}});
+$('start').onclick=()=>{audio();document.documentElement.requestFullscreen?.().catch(()=>{});$('start').hidden=true};
+addEventListener('resize',()=>{clearTimeout(window.rz);window.rz=setTimeout(apply,300)});
+load().then(()=>{apply();tick();setInterval(tick,1000)});
+</script>
+</body>
+</html>
