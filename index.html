@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>شاشة المدرسة</title>
+<title>مدرسة تحفيظ القرآن الابتدائية بالزلفي</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--main:#0f4c45;--gold:#d6ac3a;--bg:#f3f5ef;--ink:#14302c;--news:1;--wis:1;--name:1}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif}
 #app{height:100%;display:grid;grid-template-rows:17vh 15vh 1fr 8vh;gap:1.4vh}
-header{background:var(--main);color:#fff;display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;padding:1vh 2vw;border-bottom:.7vh solid var(--gold)}
-#brand{display:flex;flex-direction:column;align-items:center;justify-self:start;text-align:center;font-size:2vh}
-#logo{height:8vh;max-width:18vw;display:none;background:#fff;border-radius:1vh;padding:.4vh}
-h1{text-align:center;font-size:4.2vh}
-#clock{justify-self:end;text-align:center;font-size:2.2vh}#time{font-size:6vh;font-weight:900}
+header{background:var(--main);color:#fff;display:grid;grid-template-columns:1fr 3fr 1fr;align-items:center;padding:1vh 2vw;border-bottom:.7vh solid var(--gold)}
+#brand{justify-self:start}
+#logo[hidden]{display:none}#logo{display:block;height:14vh;max-width:19vw;object-fit:contain;background:#fff;border-radius:1.4vh;padding:.8vh}
+h1{text-align:center;font-size:min(6.4vh,3.6vw);font-weight:900;line-height:1.4}
+#side{justify-self:end;text-align:center;font-size:min(2.8vh,1.7vw);font-weight:700;line-height:1.9}
+#clock{background:var(--gold);color:var(--ink);height:100%;display:flex;align-items:center;gap:1vw;padding:0 1vw;white-space:nowrap;font-size:min(2.2vh,1.3vw);font-weight:700;z-index:1}#time{font-size:min(4vh,2.4vw);font-weight:900}
 #wisdom{margin:0 2vw;background:#fff;border:.3vh solid var(--gold);border-radius:2vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 2vw;overflow:hidden}
 #wisdom b{color:var(--gold);font-size:2.2vh}#wtext{font-family:Amiri,serif;font-size:calc(5vh*var(--wis));line-height:1.6}
 main{display:grid;grid-template-columns:1.6fr 1fr;gap:2vw;padding:0 2vw;min-height:0}
@@ -31,7 +32,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #tl{background:var(--gold);color:var(--ink);font-weight:900;font-size:3vh;height:100%;display:flex;align-items:center;padding:0 1.5vw;z-index:1}
 #track{flex:1;overflow:hidden;direction:ltr;height:100%;display:flex;align-items:center}
 #run{white-space:nowrap;direction:rtl;font-size:calc(3.6vh*var(--news));width:max-content;flex:none}
-#gear{position:fixed;top:1vh;left:50%;opacity:.25;font-size:2.4vh;background:none;border:0;color:#fff;cursor:pointer}
+#gear{background:none;padding:0 4px;font-size:2.6vh;opacity:.6}
 #start{position:fixed;bottom:10vh;left:2vw;z-index:2}
 button{font:inherit;padding:8px 18px;border-radius:8px;border:0;background:var(--gold);color:#14302c;font-weight:700;cursor:pointer}
 dialog{width:min(760px,95vw);max-height:92vh;border:0;border-radius:14px;padding:20px;direction:rtl;overflow:auto}
@@ -45,19 +46,19 @@ input[type=checkbox]{width:auto;align-self:start}
 <body>
 <div id="app">
 <header>
- <div id="brand"><img id="logo" alt="شعار الوزارة"><div id="ministry"></div><div id="edu"></div><div id="school"></div></div>
- <h1 id="slogan"></h1>
- <div id="clock"><div id="time"></div><div id="day"></div><div id="hijri"></div></div>
+ <div id="brand"><img id="logo" alt="شعار وزارة التعليم"></div>
+ <h1>مدرسة تحفيظ القرآن الابتدائية بالزلفي</h1>
+ <div id="side"><div id="ministry"></div><div id="edu"></div></div>
 </header>
 <section id="wisdom"><b>حكمة اليوم</b><div id="wtext"></div></section>
 <main>
  <div id="video"></div>
  <div id="stage"><img id="photo" alt=""><div id="sname"></div><div id="smsg"></div></div>
 </main>
-<footer id="ticker"><div id="tl">أخبار المدرسة</div><div id="track"><div id="run"></div></div></footer>
+<footer id="ticker"><div id="tl">أخبار المدرسة</div><div id="track"><div id="run"></div></div><div id="clock"><div id="time"></div><div><div id="day"></div><div id="hijri"></div></div><button id="gear" title="لوحة التحكم">⚙</button></div></footer>
 </div>
-<button id="gear" title="لوحة التحكم (مفتاح S)">⚙</button>
 <button id="start">▶ ابدأ العرض</button>
+<dialog id="login" style="width:320px"><h3>كلمة السر</h3><input type="password" id="pw" autocomplete="off"><p id="bad" style="color:#b00"></p><button id="enter">دخول</button> <button id="cancel">إلغاء</button></dialog>
 <dialog id="panel">
 <h2>لوحة التحكم</h2>
 <div id="form"></div>
@@ -67,20 +68,19 @@ input[type=checkbox]{width:auto;align-self:start}
 <fieldset><legend>الشعار والنسخ الاحتياطي</legend>
 <label>شعار وزارة التعليم<input type="file" id="logofile" accept="image/*"></label>
 <label>استعادة نسخة<input type="file" id="imp" accept=".json"></label>
-<button id="exp">حفظ نسخة احتياطية</button><button id="test">تجربة عرض الطلاب الآن</button></fieldset>
+<button id="exp">حفظ نسخة احتياطية (مع الصور)</button><button id="gh">تنزيل data.json لرفعه إلى GitHub</button><button id="test">تجربة عرض الطلاب الآن</button></fieldset>
 <button id="save">حفظ وتطبيق</button> <button id="close">إغلاق</button>
 </dialog>
 <script>
 const $=id=>document.getElementById(id);
-let S={ministry:'وزارة التعليم',edu:'إدارة تعليم الرياض',school:'مدرسة أولاد الابتدائية لتحفيظ القرآن الكريم بالزلفي',slogan:'بالقرآن نرتقي',
-news:'أهلًا بأبنائنا الطلاب، ونسأل الله لكم يومًا مباركًا\nحافظوا على وردكم اليومي من القرآن الكريم\nالنظافة من الإيمان، فلنحافظ على مدرستنا',
+let S={ministry:'وزارة التعليم',edu:'إدارة تعليم الرياض',news:'أهلًا بأبنائنا الطلاب، ونسأل الله لكم يومًا مباركًا\nحافظوا على وردكم اليومي من القرآن الكريم\nالنظافة من الإيمان، فلنحافظ على مدرستنا',
 wisdoms:'قال ﷺ: «خيركم من تعلم القرآن وعلمه»\nقال ﷺ: «من سلك طريقًا يلتمس فيه علمًا سهل الله له به طريقًا إلى الجنة»\nقال ﷺ: «الكلمة الطيبة صدقة»\nمن جدّ وجد، ومن زرع حصد\nالعلم في الصغر كالنقش على الحجر',
 messages:'واصل تقدمك وستصل إلى القمة\nكنت أراقب اجتهادك، ومتأكد أنك ستصل إلى القمة\nبارك الله فيك، نفخر بك\nأخلاقك الجميلة تسبق تفوقك\nثابر، فالقرآن يرفع صاحبه',
-channel:'',muted:true,times:'09:00-09:30',flip:0.5,count:10,hold:10,sound:true,volume:40,speed:100,fnews:1,fwis:1,fname:1,main:'#0f4c45',gold:'#d6ac3a',bg:'#f3f5ef',pin:'',logo:'',students:[]};
-const F=[['النصوص',[['ministry','الوزارة'],['edu','إدارة التعليم'],['school','اسم المدرسة'],['slogan','العنوان الأوسط'],['news','الأخبار (خبر في كل سطر)','area'],['wisdoms','الحِكم (تتغير يوميًا، واحدة في كل سطر)','area'],['messages','رسائل التحفيز','area']]],
+channel:'',muted:true,times:'09:00-09:30',flip:0.5,count:10,hold:10,sound:true,volume:40,speed:100,fnews:1,fwis:1,fname:1,main:'#0f4c45',gold:'#d6ac3a',bg:'#f3f5ef',pin:'1234@#',logo:'',students:[]};
+const F=[['النصوص',[['ministry','الوزارة'],['edu','إدارة التعليم'],['news','الأخبار (خبر في كل سطر)','area'],['wisdoms','الحِكم (تتغير يوميًا، واحدة في كل سطر)','area'],['messages','رسائل التحفيز','area']]],
 ['الفيديو',[['channel','معرّف القناة (يبدأ بـ UC)'],['muted','تشغيل بدون صوت','checkbox']]],
 ['وقت عرض الطلاب',[['times','الفترات مثل 09:00-09:30, 11:00-11:15'],['count','عدد الصور المتتابعة','number'],['flip','ثواني كل صورة','number'],['hold','ثواني الوقوف على الطالب','number'],['sound','صوت التتابع','checkbox'],['volume','مستوى الصوت','range']]],
-['المظهر',[['fnews','حجم خط الأخبار','number'],['fwis','حجم خط الحكمة','number'],['fname','حجم خط اسم الطالب','number'],['speed','سرعة الشريط','number'],['main','اللون الأساسي','color'],['gold','لون التمييز','color'],['bg','لون الخلفية','color'],['pin','رمز سري للوحة (اختياري)','password']]]];
+['المظهر',[['fnews','حجم خط الأخبار','number'],['fwis','حجم خط الحكمة','number'],['fname','حجم خط اسم الطالب','number'],['speed','سرعة الشريط','number'],['main','اللون الأساسي','color'],['gold','لون التمييز','color'],['bg','لون الخلفية','color'],['pin','كلمة سر اللوحة','password']]]];
 let db,anim,timer,run=0,turn=0,vkey,forced=false,ac;
 const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('school',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=no});
 async function load(){try{db=await idb();await new Promise(ok=>{const q=db.transaction('s').objectStore('s').get('s');q.onsuccess=()=>{Object.assign(S,q.result);ok()};q.onerror=ok})}catch(e){}}
@@ -88,11 +88,11 @@ function store(){try{db.transaction('s','readwrite').objectStore('s').put(S,'s')
 const lines=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
 
 function apply(){
- for(const k of['ministry','edu','school','slogan'])$(k).textContent=S[k];
+ for(const k of['ministry','edu'])$(k).textContent=S[k];
  const r=document.documentElement.style;
  r.setProperty('--main',S.main);r.setProperty('--gold',S.gold);r.setProperty('--bg',S.bg);
  r.setProperty('--news',S.fnews);r.setProperty('--wis',S.fwis);r.setProperty('--name',S.fname);
- $('logo').src=S.logo;$('logo').style.display=S.logo?'block':'none';
+ $('logo').src=S.logo||'logo.png';$('logo').hidden=false;
  $('run').textContent=lines(S.news).join('   ◆   ');
  if(anim)anim.cancel();
  const w=$('run').offsetWidth,W=$('track').offsetWidth;
@@ -138,7 +138,9 @@ function students(){$('list').textContent='';S.students.forEach((s,i)=>{const ro
  row.append(el('img',{src:s.img}),n,m,x);$('list').append(row)})}
 function openPanel(){
  if($('panel').open)return;
- if(S.pin&&prompt('الرمز السري')!==S.pin)return;
+  $('pw').value='';$('login').showModal();$('pw').focus();
+}
+function showPanel(){
  $('form').textContent='';
  for(const[title,fields]of F){const fs=el('fieldset');fs.append(el('legend',{textContent:title}));
   for(const[k,text,type='text']of fields){const l=el('label',{textContent:text,className:type==='area'?'wide':''}),i=el(type==='area'?'textarea':'input',{id:'f_'+k});
@@ -151,17 +153,25 @@ function save(){for(const[,fields]of F)for(const[k,,type]of fields){const i=$('f
 function shrink(file,max,type){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=el('canvas',{width:im.width*k,height:im.height*k});c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL(type,.82))};im.onerror=no;im.src=URL.createObjectURL(file)})}
 $('add').onchange=async e=>{for(const f of e.target.files){try{S.students.push({name:f.name.replace(/\.[^.]+$/,''),img:await shrink(f,900,'image/jpeg')})}catch(x){alert('صيغة غير مدعومة: '+f.name)}}e.target.value='';students();store()};
 $('logofile').onchange=async e=>{if(e.target.files[0]){S.logo=await shrink(e.target.files[0],400,'image/png');store();apply()}};
-$('exp').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S)])),download:'school-backup.json'});a.click()};
+$('exp').onclick=()=>download('school-backup.json',S);
 $('imp').onchange=async e=>{try{Object.assign(S,JSON.parse(await e.target.files[0].text()));store();apply();$('panel').close()}catch(x){alert('ملف غير صالح')}};
 function audio(){ac=ac||new AudioContext();ac.resume()}
 $('test').onclick=()=>{save();audio();$('panel').close();forced=true;run=1;cycle()};
 $('save').onclick=()=>{save();$('panel').close()};
 $('close').onclick=()=>{$('panel').close();store()};
 $('gear').onclick=openPanel;
-addEventListener('keydown',e=>{if(!$('panel').open&&e.code==='KeyS'){e.preventDefault();openPanel()}});
+function enter(){if($('pw').value===(S.pin||'1234@#')){$('login').close();$('bad').textContent='';showPanel()}else $('bad').textContent='كلمة السر غير صحيحة'}
+$('enter').onclick=enter;$('pw').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();enter()}};
+$('cancel').onclick=()=>$('login').close();
+$('logo').onerror=()=>$('logo').hidden=true;
+function download(name,obj){el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)])),download:name}).click()}
+$('gh').onclick=()=>{save();const{students,pin,logo,remote,...pub}=S;download('data.json',pub)};
+async function sync(){try{const res=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)return;const t=await res.text();if(t===S.remote||$('panel').open)return;
+ const{students,pin,logo,remote,...pub}=JSON.parse(t);Object.assign(S,pub,{remote:t});store();apply()}catch(e){}}
+addEventListener('keydown',e=>{if(!$('panel').open&&!$('login').open&&e.code==='KeyS'){e.preventDefault();openPanel()}});
 $('start').onclick=()=>{audio();document.documentElement.requestFullscreen?.().catch(()=>{});$('start').hidden=true};
 addEventListener('resize',()=>{clearTimeout(window.rz);window.rz=setTimeout(apply,300)});
-load().then(()=>{apply();tick();setInterval(tick,1000)});
+load().then(()=>{apply();tick();setInterval(tick,1000);sync();setInterval(sync,3e5)});
 </script>
 </body>
 </html>
